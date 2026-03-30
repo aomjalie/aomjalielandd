@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>aomjoyjalieland - รับทําเว็บไซต์ครบวงจร</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Mitr:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      fontFamily: {
+        'mitr': ['Mitr', 'sans-serif'],
+        'fredoka': ['Fredoka', 'sans-serif'],
+      },
+      colors: {
+        'pj-bg': '#fffbf0', /* เปลี่ยนเป็นสีครีมอ่อน */
+        'pj-blue-light': '#fce4ec', /* ชมพูพาสเทลอ่อน */
+        'pj-blue-main': '#f06292', /* ชมพูเข้มขึ้น */
+        'pj-blue-dark': '#8d6e63', /* น้ำตาลพาสเทล */
+        'pj-yellow-light': '#efebe9', /* ครีมน้ำตาลอ่อน */
+        'pj-yellow-main': '#f8bbd0', /* ชมพูพาสเทลสว่าง */
+        'pj-pink': '#ffb3c6',
+        'pj-white': '#ffffff',
+      },
+      boxShadow: {
+        'soft': '0 10px 40px -10px rgba(240, 98, 146, 0.2)',
+        'hard': '4px 4px 0px 0px rgba(141, 110, 99, 0.2)',
+      }
+    }
+  }
+}
+</script>
+<style>
+body { font-family: 'Mitr', sans-serif; background-color: #fffbf0; overflow-x: hidden; color: #8d6e63; }
+.font-eng { font-family: 'Fredoka', sans-serif; }
+.shape-header { border-radius: 40px 100px 100px 40px; position: relative; }
+.shape-info { border-radius: 20px; }
+.shape-bubble-left { border-radius: 20px; position: relative; }
+.shape-bubble-left::after {
+  content: ''; position: absolute; right: -15px; top: 50%; transform: translateY(-50%);
+  border-width: 15px 0 15px 20px; border-color: transparent transparent transparent #f06292;
+}
+.shape-nota { border-radius: 20px; position: relative; }
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #f8bbd0; border-radius: 10px; }
+.modal { transition: opacity 0.3s ease, visibility 0.3s ease; }
+.modal.active { opacity: 1; visibility: visible; }
+.modal.inactive { opacity: 0; visibility: hidden; }
+.modal-content { transition: transform 0.3s ease; transform: scale(0.95); }
+.modal.active .modal-content { transform: scale(1); }
+.bg-shapes { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: -1; pointer-events: none; overflow: hidden; }
+</style>
+</head>
+<body class="antialiased relative selection:bg-pj-yellow-main selection:text-pj-blue-dark">
+
+<div class="bg-shapes">
+    <div class="absolute top-10 left-10 w-4 h-4 bg-white rounded-full opacity-60"></div>
+    <div class="absolute top-[30%] right-[10%] w-6 h-6 bg-white rounded-full opacity-40"></div>
+    <div class="absolute bottom-[20%] left-[5%] w-3 h-3 bg-white rounded-full opacity-50"></div>
+    
+    <svg class="absolute top-10 -left-10 w-64 h-64 text-pj-blue-light opacity-50" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+        <path fill="currentColor" d="M44.7,-76.4C58.8,-69.2,71.8,-59.1,81.3,-46.3C90.8,-33.5,96.8,-18,95.5,-2.9C94.2,12.2,85.6,26.9,75.3,39.6C65,52.3,53,63.1,39.4,70.5C25.8,77.9,10.6,81.9,-4.3,81.4C-19.2,80.9,-33.7,75.9,-47.5,68.4C-61.3,60.9,-74.3,50.9,-82.4,37.6C-90.5,24.3,-93.7,7.7,-91.4,-8.2C-89.1,-24.1,-81.3,-39.3,-69.9,-51.1C-58.5,-62.9,-43.5,-71.3,-29.1,-75.7C-14.7,-80.1,-1.2,-80.5,12.5,-78.9C26.2,-77.3, 30.6,-83.6, 44.7,-76.4Z" transform="translate(100 100) scale(1.1)" />
+    </svg>
+</div>
+
+<main class="max-w-[500px] mx-auto min-h-screen px-4 py-12 relative z-10 flex flex-col gap-8">
+    
+    <section class="relative">
+        <div class="absolute -right-4 top-[80%] w-12 h-32 border-r-4 border-b-4 border-pj-blue-light rounded-br-[40px] z-0"></div>
+        <div class="shape-header bg-pj-blue-light p-8 pr-16 shadow-soft z-10 relative mt-4 ml-[-20px] mr-4">
+            <div class="absolute -top-10 -right-4 z-30 transform rotate-3">
+                <svg class="absolute -top-4 -left-5 w-12 h-12 text-pj-white drop-shadow-md z-40" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/>
+                </svg>
+                <div class="w-32 h-36 bg-pj-white p-2.5 pb-8 rounded shadow-lg border border-pj-blue-light/50 flex flex-col items-center relative">
+                    <div class="w-full h-full bg-pj-blue-light/20 overflow-hidden rounded-sm">
+                        <img src="https://placehold.co/150x150/f06292/ffffff?text=aomjoy" alt="Logo" class="w-full h-full object-cover">
+                    </div>
+                </div>
+            </div>
+            <h1 class="font-eng text-4xl text-pj-blue-dark font-bold tracking-wide drop-shadow-sm mb-2 relative z-10 leading-tight">aomjoy<br><span class="text-2xl ml-4">jalieland 🩷</span></h1>
+            <div class="inline-block bg-pj-blue-dark text-pj-white font-eng px-4 py-1.5 rounded-full text-sm mt-3 shadow-md relative z-10">
+                Welcome to my shop
+            </div>
+        </div>
+        <p class="mt-6 ml-6 text-sm font-medium pr-4 relative z-10">
+            ร้านออมรับทำเว็บครบทุกวงจรเลยนะค้าบ 🩷
+        </p>
+    </section>
+
+    <section class="relative ml-8">
+        <div class="absolute -top-3 right-6 bg-pj-yellow-light text-pj-blue-dark font-eng font-bold px-4 py-1 rounded-full text-xs shadow-sm z-20 border-2 border-pj-white flex items-center gap-1">
+            Services
+        </div>
+        <div class="shape-info bg-pj-white border-2 border-pj-blue-light p-6 shadow-soft relative z-10 flex gap-4">
+            <div class="flex-1">
+                <div class="flex items-center gap-2 mb-3">
+                    <h2 class="font-eng text-xl font-bold uppercase tracking-wider text-pj-blue-main">Work List</h2>
+                </div>
+                <ul class="text-sm space-y-2 mb-4 list-none pl-1">
+                    <li class="flex items-start gap-1"><span class="text-pj-pink">🩷</span> เว็บแอพพรีเมียม</li>
+                    <li class="flex items-start gap-1"><span class="text-pj-pink">🩷</span> เว็บรับเติมเกมส์</li>
+                    <li class="flex items-start gap-1"><span class="text-pj-pink">🩷</span> เว็บรับทำป้าย</li>
+                </ul>
+            </div>
+            <div class="w-12 bg-pj-blue-light rounded-xl flex flex-col items-center justify-center py-4 text-pj-blue-dark shrink-0">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+            </div>
+        </div>
+    </section>
+
+    <section class="relative mr-8 mt-4">
+        <div class="absolute -left-6 top-[20%] w-6 h-full border-l-4 border-t-4 border-pj-pink rounded-tl-[40px] z-0 opacity-60"></div>
+        <div class="shape-bubble-left bg-pj-blue-main p-5 shadow-soft z-10 text-pj-white">
+            <div class="flex items-center gap-2 mb-3">
+                <h2 class="font-eng text-xl font-bold tracking-wide">PORTFOLIO</h2>
+            </div>
+            <p class="text-xs mb-4">ตัวอย่างงานเด่นของทางร้าน คลิกชมได้เลยค่ะ</p>
+            <div class="flex flex-col gap-2">
+                <a href="https://julie-vwb.github.io/pinkjulie-land/" target="_blank" class="bg-pj-white text-pj-blue-dark py-2 px-4 rounded-full text-xs font-semibold flex justify-between items-center border-2 border-dashed border-pj-blue-dark/30">
+                    เว็บ Pinkjulie Land
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="9 18 15 12 9 6"/></svg>
+                </a>
+                <button onclick="openModal('modal-all')" class="bg-pj-white text-pj-blue-dark py-2 px-4 rounded-full text-xs font-semibold flex justify-between items-center">
+                    ดูผลงานทั้งหมด
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="9 18 15 12 9 6"/></svg>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <section class="mx-4 space-y-4">
+        <div class="shape-nota bg-pj-white border-2 border-pj-blue-main p-5 shadow-sm">
+            <h3 class="font-bold text-pj-blue-main mb-2">📋 ขั้นตอนการสั่ง</h3>
+            <ol class="text-xs space-y-2 pl-4 list-decimal marker:font-bold">
+                <li>กรอกฟอร์ม เขียนรายละเอียดร้านค้า</li>
+                <li>ใส่ลิงก์ ตัวอย่างงานมาให้พร้อม หากมีโลโก้ให้แนบมา</li>
+                <li>ส่งงานให้เช็ค แจ้งยอด และชำระเงิน</li>
+                <li>รอรับลิงก์ได้เลยค่า</li>
+            </ol>
+            <div class="mt-4 p-3 bg-pj-yellow-light/50 rounded-xl border border-dashed border-pj-blue-dark/20 text-[11px]">
+                <p>⏱️ <strong>Queue Status:</strong> ปกติรองาน 4-8 ชั่วโมง</p>
+                <p>🚀 <strong>Fast Work:</strong> งานเร่ง *2 ของราคา</p>
+            </div>
+        </div>
+
+        <div class="shape-nota bg-pj-blue-dark text-pj-white p-5 shadow-sm">
+            <h3 class="font-bold mb-2 flex items-center gap-2">📍 กฎของร้าน</h3>
+            <ul class="text-[11px] space-y-2 font-light">
+                <li class="flex items-start gap-2">🌸 โอนเงินแล้วไม่คืนเงินทุกกรณี</li>
+                <li class="flex items-start gap-2">🌸 ยกเลิกงานหลังส่งบรีฟ (ถ้าเริ่มงานแล้ว) คืนแค่ 50%</li>
+                <li class="flex items-start gap-2">🌸 ยกเลิกหลังเช็คงาน = ไม่คืนเงินและส่งงานปกติ</li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="mt-8 mb-12 flex flex-col items-center">
+        <h2 class="font-eng text-xl font-bold text-pj-blue-main mb-4 italic">Contact Us</h2>
+        <div class="flex gap-6">
+            <a href="https://www.facebook.com/profile.php?id=61554192600355" target="_blank" class="w-14 h-14 bg-pj-white border-2 border-pj-blue-light rounded-full flex items-center justify-center text-pj-blue-main shadow-sm hover:scale-110 transition-transform">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+            </a>
+            <a href="https://line.me/ti/p/LfBtdhlrVa" target="_blank" class="w-14 h-14 bg-pj-white border-2 border-pj-blue-light rounded-full flex items-center justify-center text-pj-blue-main shadow-sm hover:scale-110 transition-transform">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            </a>
+        </div>
+        <p class="text-[10px] text-pj-blue-dark/50 mt-8 italic">Thank you for choosing aomjoyjalieland 🩷</p>
+    </section>
+</main>
+
+<div id="modal-all" class="modal inactive fixed inset-0 z-50 flex items-center justify-center p-4">
+    <div class="absolute inset-0 bg-pj-blue-dark/40 backdrop-blur-sm" onclick="closeModal('modal-all')"></div>
+    <div class="modal-content relative bg-pj-white w-full max-w-sm max-h-[70vh] overflow-y-auto rounded-[30px] p-6 shadow-xl border-4 border-pj-blue-light">
+        <button onclick="closeModal('modal-all')" class="absolute top-4 right-4 text-pj-blue-main"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+        <h3 class="font-bold text-pj-blue-dark mb-4 border-b pb-2">📂 ผลงานทั้งหมด</h3>
+        <div class="space-y-2 text-xs">
+            <a href="https://julie-vwb.github.io/mahatep-shop/" target="_blank" class="block p-3 bg-pj-bg rounded-lg hover:bg-pj-pink/20">Mahatep Shop</a>
+            <a href="https://julie-vwb.github.io/cxllmestore-shop/" target="_blank" class="block p-3 bg-pj-bg rounded-lg hover:bg-pj-pink/20">Cxllmestore Shop</a>
+            <a href="https://julie-vwb.github.io/cooper-shop/" target="_blank" class="block p-3 bg-pj-bg rounded-lg hover:bg-pj-pink/20">Cooper Shop</a>
+            <a href="https://julie-vwb.github.io/babybear-design/" target="_blank" class="block p-3 bg-pj-bg rounded-lg hover:bg-pj-pink/20">Babybear Design</a>
+            <a href="https://julie-vwb.github.io/tanewcutie-design/" target="_blank" class="block p-3 bg-pj-bg rounded-lg hover:bg-pj-pink/20">Tanewcutie Design</a>
+            <a href="https://julie-vwb.github.io/meow-font/" target="_blank" class="block p-3 bg-pj-bg rounded-lg hover:bg-pj-pink/20">Meow Font</a>
+            <a href="https://julie-vwb.github.io/waray-design/" target="_blank" class="block p-3 bg-pj-bg rounded-lg hover:bg-pj-pink/20">Waray Design</a>
+            <a href="https://julie-vwb.github.io/luna-webstudio/" target="_blank" class="block p-3 bg-pj-bg rounded-lg hover:bg-pj-pink/20">Luna Webstudio</a>
+        </div>
+    </div>
+</div>
+
+<script>
+function openModal(id) {
+    const modal = document.getElementById(id);
+    modal.classList.remove('inactive');
+    modal.classList.add('active');
+    document.body.style.overflow = 'hidden';
+}
+function closeModal(id) {
+    const modal = document.getElementById(id);
+    modal.classList.remove('active');
+    modal.classList.add('inactive');
+    document.body.style.overflow = '';
+}
+</script>
+</body>
+</html>
